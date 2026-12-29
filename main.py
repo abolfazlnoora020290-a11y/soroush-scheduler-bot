@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
-TOKEN = os.getenv("BOT_TOKEN", "").strip()
+TOKEN = (os.getenv("BOT_TOKEN", "") or os.getenv("BOT_TOKEN ", "")).strip()
 BASE_URL = os.getenv("SOROUSH_API_BASE", "https://api.splus.ir/bot").rstrip("/")
 DB_PATH = os.getenv("DB_PATH", "/data/bot.sqlite3")
 POLL_TIMEOUT = int(os.getenv("POLL_TIMEOUT", "25"))
